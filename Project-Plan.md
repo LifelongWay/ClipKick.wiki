@@ -1,6 +1,87 @@
 <div align="center">
- <h1>Project Plan</h1> 
+  <h1>Project Plan</h1>
+  <img src="https://github.com/user-attachments/assets/e165ec68-ed1b-46d8-acfe-c591148a5b79" 
+       alt="clipkick_diagr" 
+       style="max-width: 100%; height: auto;" />
 </div>
+<details>
+<summary>📎 PlantUML source</summary>
+
+```plantuml
+@startuml
+title AI Football Highlights — Pipeline Diagram
+
+start
+
+:Raw Match Video (.mp4 / .ts);
+
+fork
+
+  group VIDEO LAYER {
+
+    :Frame Sampler\nFFmpeg / OpenCV\n1–5 fps → [H, W, 3] numpy arrays;
+
+    fork
+      group Track A — Scene Classification {
+        :CNN Backbone\nInceptionV3 / ResNet50 / EfficientDet\nRemove final layer → 1024-dim feature vector;
+        :Temporal Sequence Model\nLSTM / BiLSTM / Transformer\n[f1, f2 ... fN] → scene class\n(goal / tackle / midfield / celebration);
+      }
+    fork again
+      group Track B — Object Detection {
+        :Object Detector\nYOLOv5 / YOLOv8\nbounding boxes: ball, player, referee, goalpost;
+        :Multi-Object Tracker\nDeepSORT / ByteTrack\npersistent IDs across frames;
+        :Trajectory Analyser\nPandas / NumPy + Optical Flow\nplayer positions, ball velocity, formation shape;
+      }
+    end fork
+
+    :Video Excitement Score (0–1) per second;
+  }
+
+fork again
+
+  group AUDIO LAYER {
+    :Audio Extractor\nFFmpeg\nmono WAV, 22050 Hz;
+    :Signal Transform\nSTFT → Mel-Spectrogram [freq x time]\nor MFCC (13–40 coeffs) for lighter systems;
+    :Audio CNN\nResNet / EfficientNet on spectrogram\n→ audio feature vector;
+    note right
+      Detected signals:
+      crowd volume spike   → goal / near-miss
+      referee whistle      → foul / kickoff
+      commentator pitch up → excitement
+      sustained roar       → celebration
+      silence → explosion  → shock goal
+    end note
+    :Audio Excitement Score (0–1) per second;
+  }
+
+fork again
+
+  group NLP / COMMENTARY LAYER {
+    :Speech-to-Text\nWhisper / AWS Transcribe\ntimestamped transcript;
+    :Sentiment Scorer\nBERT / LLM embedding\n→ excitement score (0–1);
+    :Narrative Context\nGPT / Video-LLaMA\ngame-state reasoning;
+    :NLP Excitement Score (0–1) per second;
+  }
+
+end fork
+
+group FUSION LAYER {
+  :Multimodal Fusion\nVideo x 50% + Audio x 40% + NLP x 10%\nWeighted sum or Transformer / FC layer\n→ Final Excitement Score (0–1) per second;
+  :Threshold and Clip Detector\napply score cutoff\nmark [t_start, t_end] timestamps\nmerge nearby events\nmin-length filter → remove false positives;
+}
+
+group OUTPUT LAYER {
+  :Clip Assembler\nFFmpeg / MoviePy\ncut + stitch + 2–3s buffer per event;
+  :Post-Processing\nauto-resize: 16:9 / 9:16 / 1:1\nmultilingual subtitles\nthumbnail + metadata generation;
+  :Highlights Video (.mp4)\nbroadcast / OTT / social / CMS;
+}
+
+stop
+@enduml
+```
+</details>
+
+
 <blockquote>
 <p><strong>Objective:</strong> Building an automated pipeline that takes a raw football match video as input and outputs a highlights reel by detecting key moments using video, audio, and NLP signals.</p>
 </blockquote>
