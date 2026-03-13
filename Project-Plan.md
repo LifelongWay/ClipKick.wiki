@@ -95,7 +95,7 @@ stop
 <li>Set up dataset versioning and storage (S3 / local)</li>
 <li>Establish baseline evaluation metric: F1-score on highlight detection per second</li>
 </ul>
-<p><strong>Deliverable:</strong> Labelled dataset, environment ready, evaluation harness in place.</p>
+<p><strong>Deliverable:</strong> Labeled dataset, environment ready, evaluation harness in place.</p>
 <hr>
 <h2>Phase 2 — Video Layer</h2>
 <p><strong>Goal:</strong> Extract meaningful visual features from raw match footage.</p>
@@ -124,7 +124,7 @@ scene class → goal / tackle / midfield / celebration
 <h3>Track B — Object Detection &amp; Tracking (parallel)</h3>
 <p><strong>Step 4: Object Detection + Tracking</strong></p>
 <ul>
-<li>Run YOLOv5 / YOLOv8 per frame → bounding boxes for ball, player, referee, goalpost</li>
+<li>Run YOLOv5 / YOLOv8 per frame → bounding boxes for ball, players, referee, goalpost</li>
 <li>Apply DeepSORT / ByteTrack → assign persistent IDs across frames</li>
 <li>Extract trajectory data: player positions, ball velocity, formation shape</li>
 </ul>
@@ -155,11 +155,11 @@ trajectory data + optical flow
 <li>Output: audio feature vector</li>
 </ul>
 <p><strong>Step 4: Event Classification</strong></p>
-Signal | Meaning
--- | --
-Sudden crowd volume spike | Goal / near-miss
-Referee whistle (narrow frequency) | Foul / kickoff / end of half
-Commentator pitch spike | Exciting moment
-Sustained crowd roar | Celebration
-Silence → sudden explosion | Shock goal
+Signal -> Meaning <br/>
+ ------ -> ------- <br/>
+ Sudden crowd volume spike -> Goal / near-miss <br/>
+ Referee whistle (narrow frequency) -> Foul / kickoff / end of half <br/>
+ Commentator pitch spike -> Exciting moment <br/>
+ Sustained crowd roar -> Celebration <br/>
+ Silence → sudden explosion -> Shock goal 
 </body></html>
