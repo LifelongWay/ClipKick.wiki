@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Project Plan</h1>
-  <img src="https://github.com/user-attachments/assets/e165ec68-ed1b-46d8-acfe-c591148a5b79" 
+  <img src="https://github.com/user-attachments/assets/fd0e42b3-c947-468f-b484-a052243bfce8" 
        alt="clipkick_diagr" 
        style="max-width: 100%; height: auto;" />
 </div>
@@ -39,20 +39,22 @@ fork
 
 fork again
 
-  group AUDIO LAYER {
-    :Audio Extractor\nFFmpeg\nmono WAV, 22050 Hz;
-    :Signal Transform\nSTFT → Mel-Spectrogram [freq x time]\nor MFCC (13–40 coeffs) for lighter systems;
-    :Audio CNN\nResNet / EfficientNet on spectrogram\n→ audio feature vector;
-    note right
-      Detected signals:
-      crowd volume spike   → goal / near-miss
-      referee whistle      → foul / kickoff
-      commentator pitch up → excitement
-      sustained roar       → celebration
-      silence → explosion  → shock goal
-    end note
-    :Audio Excitement Score (0–1) per second;
-  }
+group AUDIO LAYER {
+  :Audio Extractor\nFFmpeg\nmono WAV, 22050 Hz;
+  fork
+    group Track 1 — Energy Analysis {
+      :Short-Time Energy\nRMS energy per frame\nAmplitude envelope;
+      :Energy Excitement Signal (0–1)\ncrowd volume spike → goal / near-miss\nsustained roar → celebration\nsilence → explosion → shock goal;
+    }
+  fork again
+    group Track 2 — Spectral / Pitch Analysis {
+      :Signal Transform\nSTFT → Mel-Spectrogram [freq x time]\nor MFCC (13–40 coeffs);
+      :Speech Emotion Recognition\nwav2vec2 / MFCC + LSTM\npitch contour, speech rate, tremolo;
+      :Emotion Excitement Signal (0–1)\ncommentator pitch up → excitement\nrising pitch → near-miss / goal;
+    }
+  end fork
+  :Audio Fusion\nEnergy × 0.6 + Emotion × 0.4\n→ Audio Excitement Score (0–1) per second;
+}
 
 fork again
 
